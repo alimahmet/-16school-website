@@ -1,0 +1,32 @@
+---
+/**
+ * Иконка из набора Tabler Icons (лицензия MIT, см. CREDITS.md).
+ * Использование: <Icon name="phone" />
+ * Чтобы добавить новую иконку — найдите её на tabler.io/icons и добавьте строку импорта ниже.
+ * Иконки декоративные (aria-hidden), смысл всегда передаётся текстом рядом.
+ */
+import arrowRight from '@tabler/icons/outline/arrow-right.svg?raw';
+import phone from '@tabler/icons/outline/phone.svg?raw';
+import mail from '@tabler/icons/outline/mail.svg?raw';
+import mapPin from '@tabler/icons/outline/map-pin.svg?raw';
+import clock from '@tabler/icons/outline/clock.svg?raw';
+import menu from '@tabler/icons/outline/menu-2.svg?raw';
+import close from '@tabler/icons/outline/x.svg?raw';
+import map from '@tabler/icons/outline/map.svg?raw';
+import printer from '@tabler/icons/outline/printer.svg?raw';
+import world from '@tabler/icons/outline/world.svg?raw';
+
+const icons = { arrowRight, phone, mail, mapPin, clock, menu, close, map, printer, world } as const;
+
+interface Props {
+  name: keyof typeof icons;
+  class?: string;
+}
+
+const { name, class: className = '' } = Astro.props;
+const svg = icons[name]
+  .replace(/class="[^"]*"/, `class="icon ${className}" aria-hidden="true" focusable="false"`)
+  .replace(/\s*width="24"\s*height="24"/, '');
+---
+
+<Fragment set:html={svg} />

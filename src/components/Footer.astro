@@ -1,0 +1,57 @@
+---
+/**
+ * Подвал: название, адрес, контакты, ссылки на разделы, пометка о статусе сайта, год.
+ */
+import { t, url, type Lang } from '../i18n';
+import { mainNav, infoNav } from '../data/nav';
+import { school, educationDepartment } from '../data/school';
+import Todo from './Todo.astro';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer on-dark">
+  <div class="container site-footer__grid">
+    <div>
+      <p class="site-footer__name">{school.name[lang]}</p>
+      <address style="font-style: normal">
+        {school.address[lang]}<br />
+        <a href={`tel:${school.phone.tel}`}>{school.phone.display}</a><br />
+        <a href={`mailto:${school.email}`}>{school.email}</a>
+      </address>
+    </div>
+
+    <nav aria-labelledby="footer-sections">
+      <h2 id="footer-sections">{t(lang, 'footer.sections')}</h2>
+      <ul>
+        {mainNav.map((item) => <li><a href={url(lang, item.slug)}>{t(lang, item.key)}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="footer-info">
+      <h2 id="footer-info">{t(lang, 'footer.info')}</h2>
+      <ul>
+        {infoNav.map((item) => <li><a href={url(lang, item.slug)}>{t(lang, item.key)}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container">
+    <div class="site-footer__bottom">
+    <p>
+      {t(lang, 'footer.status')}{' '}
+      <ExternalLink href={educationDepartment.url} lang={lang}>{educationDepartment.name[lang]}</ExternalLink>.
+    </p>
+    <p><Todo lang={lang} note={t(lang, 'footer.statusTodo')} /></p>
+    <p>
+      © {year} {school.shortName[lang]}. {t(lang, 'footer.rights')}{' '}
+      <a href={url(lang, 'about-site')}>{t(lang, 'nav.aboutSite')}</a>
+    </p>
+    </div>
+  </div>
+</footer>

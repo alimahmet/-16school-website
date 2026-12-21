@@ -1,0 +1,74 @@
+---
+/**
+ * Метатеги: title, description, canonical, hreflang, Open Graph, Schema.org.
+ */
+import { languages, localeCode, ogLocale, asset, type Lang } from '../i18n';
+import { school } from '../data/school';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  alternates: Partial<Record<Lang, string>>;
+  ogType?: 'website' | 'article';
+  /** Добавить разметку Schema.org School (на главной и в контактах) */
+  schema?: boolean;
+  noindex?: boolean;
+}
+
+const { lang, title, description, alternates, ogType = 'website', schema = false, noindex = false } = Astro.props;
+const site = Astro.site!;
+const abs = (path: string) => new URL(path, site).href;
+const canonical = abs(Astro.url.pathname);
+const ogImage = abs(asset('og-image.png'));
+
+// Разметка Schema.org — только подтверждённые данные (см. RESEARCH.md)
+const schoolSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'School',
+  name: school.name[lang],
+  alternateName: [school.name.kk, school.name.ru, school.name.en].filter((n) => n !== school.name[lang]),
+  url: abs(alternates[lang] ?? Astro.url.pathname),
+  logo: abs(asset('icon-512.png')),
+  telephone: school.phone.tel,
+  email: school.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: school.streetAddress,
+    addressLocality: 'Атырау',
+    addressCountry: 'KZ',
+    ...(school.postalCode ? { postalCode: school.postalCode } : {}),
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: school.geo.lat, longitude: school.geo.lon },
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
+{
+  languages
+    .filter((l) => alternates[l])
+    .map((l) => <link rel="alternate" hreflang={localeCode[l].split('-')[0]} href={abs(alternates[l]!)} />)
+}
+{alternates.kk && <link rel="alternate" hreflang="x-default" href={abs(alternates.kk)} />}
+
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={school.name[lang]} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={school.name[lang]} />
+<meta property="og:locale" content={ogLocale[lang]} />
+{
+  languages
+    .filter((l) => l !== lang && alternates[l])
+    .map((l) => <meta property="og:locale:alternate" content={ogLocale[l]} />)
+}
+<meta name="twitter:card" content="summary_large_image" />
+
+{schema && <script type="application/ld+json" set:html={JSON.stringify(schoolSchema)} />}

@@ -1,0 +1,35 @@
+---
+/**
+ * Полезные ссылки. Список — src/data/links.ts
+ */
+import PageLayout from '../../layouts/PageLayout.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
+import { languages, t, type Lang } from '../../i18n';
+import { linkGroups } from '../../data/links';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const host = (u: string) => new URL(u).host.replace(/^www\./, '');
+---
+
+<PageLayout lang={lang} title={t(lang, 'links.title')} description={t(lang, 'links.description')} lead={t(lang, 'links.lead')} path="links">
+  {
+    linkGroups.map((group) => (
+      <section class="link-group" aria-labelledby={`group-${group.id}`}>
+        <h2 id={`group-${group.id}`}>{group.title[lang]}</h2>
+        <ul class="link-list">
+          {group.links.map((link) => (
+            <li>
+              <ExternalLink href={link.url} lang={lang}>{link.title[lang]}</ExternalLink>
+              <span class="link-list__note">{link.note[lang]}</span>
+              <span class="link-list__host">{host(link.url)}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</PageLayout>

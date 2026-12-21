@@ -1,0 +1,58 @@
+---
+/**
+ * Контакты школы списком: адрес, телефон (tel:), почта (mailto:), режим работы.
+ * Данные — src/data/school.ts.
+ */
+import Icon from './Icon.astro';
+import Todo from './Todo.astro';
+import ExternalLink from './ExternalLink.astro';
+import { t, type Lang } from '../i18n';
+import { school } from '../data/school';
+
+interface Props {
+  lang: Lang;
+  /** Показать кнопки «Открыть в 2GIS / Google Картах» */
+  maps?: boolean;
+  /** Показать строку «Режим работы» */
+  hours?: boolean;
+}
+const { lang, maps = false, hours = false } = Astro.props;
+---
+
+<dl class="contact-list">
+  <div>
+    <dt><Icon name="mapPin" />{t(lang, 'contacts.address')}</dt>
+      <dd>{school.address[lang]}</dd>
+  </div>
+  <div>
+    <dt><Icon name="phone" />{t(lang, 'contacts.phone')}</dt>
+      <dd><a href={`tel:${school.phone.tel}`}>{school.phone.display}</a></dd>
+  </div>
+  <div>
+    <dt><Icon name="mail" />{t(lang, 'contacts.email')}</dt>
+      <dd><a href={`mailto:${school.email}`}>{school.email}</a></dd>
+  </div>
+  {
+    hours && (
+      <div>
+        <dt><Icon name="clock" />{t(lang, 'contacts.hours')}</dt>
+      <dd>{school.hours ? school.hours[lang] : <Todo lang={lang} note={t(lang, 'contacts.hoursTodo')} />}</dd>
+      </div>
+    )
+  }
+</dl>
+
+{
+  maps && (
+    <div class="button-row">
+      <ExternalLink href={school.maps.twoGis} lang={lang} class="button">
+        <Icon name="map" />
+        {t(lang, 'contacts.open2gis')}
+      </ExternalLink>
+      <ExternalLink href={school.maps.google} lang={lang} class="button">
+        <Icon name="map" />
+        {t(lang, 'contacts.openGoogle')}
+      </ExternalLink>
+    </div>
+  )
+}

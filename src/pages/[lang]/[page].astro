@@ -1,0 +1,67 @@
+---
+/**
+ * Текстовые страницы из Markdown: О школе, Обучение, Приём, Родителям, Ученикам, О сайте.
+ * Текст лежит в src/content/pages/<язык>/<страница>.md
+ */
+import { getEntry, render } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import Holidays from '../../components/Holidays.astro';
+import Icon from '../../components/Icon.astro';
+import { languages, t, formatDate, type Lang } from '../../i18n';
+import { academicYear } from '../../data/school';
+import { textPages, type TextPage } from '../../data/nav';
+
+export function getStaticPaths() {
+  return languages.flatMap((lang) => textPages.map((page) => ({ params: { lang, page } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const page = Astro.params.page as TextPage;
+
+const entry = await getEntry('pages', `${lang}/${page}`);
+if (!entry) throw new Error(`Нет файла src/content/pages/${lang}/${page}.md`);
+const { Content, headings } = await render(entry);
+
+const isParents = page === 'parents';
+const yearTitle = t(lang, 'year.title', { year: academicYear.label });
+const tocHeadings = isParents ? [{ depth: 2, slug: 'school-year', text: yearTitle }, ...headings] : headings;
+const printable = page === 'parents';
+---
+
+<PageLayout
+  lang={lang}
+  title={entry.data.title}
+  description={entry.data.description}
+  lead={entry.data.lead}
+  path={page}
+  headings={tocHeadings}
+>
+  {
+    printable && (
+      <div class="button-row no-print" style="margin: 1.25rem 0 0" slot="head">
+        <button type="button" class="button print-button" onclick="window.print()">
+          <Icon name="printer" />
+          {t(lang, 'print')}
+        </button>
+      </div>
+    )
+  }
+  <div class="prose">
+    {
+      isParents && (
+        <>
+          <h2 id="school-year">{yearTitle}</h2>
+          <Holidays lang={lang} />
+        </>
+      )
+    }
+    <Content />
+    {
+      entry.data.checked && (
+        <p class="source-note" style="margin-top: 2.5rem">
+          {t(lang, 'updated')}: <time datetime={entry.data.checked.toISOString().slice(0, 10)}>{formatDate(entry.data.checked, lang)}</time>
+        </p>
+      )
+    }
+  </div>
+</PageLayout>

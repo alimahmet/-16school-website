@@ -1,0 +1,35 @@
+{
+  "name": "school16-atyrau-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Информационный сайт школы-лицея №16 имени Ж. Каражигитова (Атырау)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "icons": "node scripts/make-icons.mjs",
+    "todo": "node scripts/list-todo.mjs",
+    "check:links": "linkinator http://localhost:4321/-16school-website/ --recurse --skip \"^(?!http://localhost)\"",
+    "check:links:external": "linkinator http://localhost:4321/-16school-website/ --recurse --retry --timeout 30000"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/pt-sans": "^5.3.1",
+    "@fontsource/pt-serif": "^5.3.1",
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@tabler/icons": "^3.61.0",
+    "linkinator": "^8.1.0",
+    "typescript": "^6.0.3"
+  }
+}

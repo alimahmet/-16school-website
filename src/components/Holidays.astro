@@ -1,0 +1,50 @@
+---
+/**
+ * Каникулы текущего учебного года (данные — src/data/school.ts → academicYear).
+ * compact — короткий список для главной; иначе — с периодом года, четвертями и источником.
+ */
+import { t, formatDate, type Lang } from '../i18n';
+import { academicYear } from '../data/school';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+  lang: Lang;
+  compact?: boolean;
+}
+const { lang, compact = false } = Astro.props;
+
+// Год уже указан в заголовке («2026–2027»), поэтому в датах его не повторяем: «28 декабря – 10 января»
+const range = (from: string, to: string) => `${formatDate(from, lang, false)} – ${formatDate(to, lang, false)}`;
+---
+
+{
+  !compact && (
+    <p>
+      {t(lang, 'year.period', {
+        start: formatDate(academicYear.start, lang),
+        end: formatDate(academicYear.end, lang),
+      }).replace('..', '.')}
+    </p>
+  )
+}
+<ul class="holidays">
+  {
+    academicYear.holidays.map((h) => (
+      <li>
+        <span class="holidays__name">{t(lang, `year.${h.id}`)}</span>
+        <span class="holidays__days">{t(lang, 'year.days', { n: h.days })}</span>
+        <span class="holidays__dates">{range(h.from, h.to)}</span>
+      </li>
+    ))
+  }
+</ul>
+{
+  !compact && (
+    <>
+      <p>{t(lang, 'year.quarters', { q: academicYear.quarters.join(' / ') })}</p>
+      <p class="source-note">
+        {t(lang, 'source')}: <ExternalLink href={academicYear.source} lang={lang}>{t(lang, 'year.sourceText')}</ExternalLink>
+      </p>
+    </>
+  )
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alimahmet.github.io/-16school-website/sitemap-index.xml

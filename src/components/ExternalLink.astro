@@ -1,0 +1,15 @@
+---
+/**
+ * Ссылка на внешний сайт: добавляет rel="noopener noreferrer", значок и скрытую подпись «внешний сайт».
+ */
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  href: string;
+  lang: Lang;
+  class?: string;
+}
+const { href, lang, class: className = '' } = Astro.props;
+---
+
+<a href={href} rel="noopener noreferrer" class:list={['ext', className]}><slot /><span class="visually-hidden"> ({t(lang, 'external')})</span></a>

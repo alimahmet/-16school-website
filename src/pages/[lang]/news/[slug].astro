@@ -1,0 +1,50 @@
+---
+/**
+ * Страница одной новости: /kk/news/<имя-файла>/
+ */
+import { getCollection, render } from 'astro:content';
+import PageLayout from '../../../layouts/PageLayout.astro';
+import { languages, t, url, formatDate, type Lang } from '../../../i18n';
+
+export async function getStaticPaths() {
+  const all = await getCollection('news', (e) => !e.data.draft);
+  return all.map((entry) => {
+    const [lang, ...rest] = entry.id.split('/');
+    return { params: { lang, slug: rest.join('/') }, props: { entry } };
+  });
+}
+
+const { entry } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const slug = Astro.params.slug as string;
+const { Content } = await render(entry);
+
+// Если такая же новость (тот же файл) есть на другом языке — переключатель языков ведёт на неё,
+// иначе — на список новостей этого языка.
+const all = await getCollection('news', (e) => !e.data.draft);
+const alternates = Object.fromEntries(
+  languages.map((l) => [l, all.some((e) => e.id === `${l}/${slug}`) ? url(l, `news/${slug}`) : url(l, 'news')]),
+) as Record<Lang, string>;
+---
+
+<PageLayout
+  lang={lang}
+  title={entry.data.title}
+  description={entry.data.summary}
+  path={`news/${slug}`}
+  parent={{ label: t(lang, 'nav.news'), href: url(lang, 'news') }}
+  alternates={alternates}
+  ogType="article"
+>
+  <p slot="head" class="news-item__meta" style="margin: 0.75rem 0 0">
+    {t(lang, 'news.published')}:
+    <time datetime={entry.data.date.toISOString().slice(0, 10)}>{formatDate(entry.data.date, lang)}</time>
+    {entry.data.sample && <span class="badge">{t(lang, 'news.sample')}</span>}
+  </p>
+
+  <article class="prose">
+    {entry.data.sample && <p class="note">{t(lang, 'news.sampleNote')}</p>}
+    <Content />
+    <p style="margin-top: 2.5rem"><a href={url(lang, 'news')}>← {t(lang, 'news.back')}</a></p>
+  </article>
+</PageLayout>

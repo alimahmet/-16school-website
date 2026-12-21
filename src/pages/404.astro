@@ -1,0 +1,23 @@
+---
+/**
+ * Страница 404 (GitHub Pages показывает её для любого несуществующего адреса).
+ * Одна страница сразу на трёх языках, потому что язык посетителя заранее неизвестен.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { languages, t, url } from '../i18n';
+---
+
+<BaseLayout lang="kk" title={t('kk', 'notFound.title')} description={t('kk', 'notFound.text')} path="" alternates={{}} noindex>
+  <div class="container not-found">
+    <h1>404</h1>
+    {
+      languages.map((l) => (
+        <section class="not-found__lang" lang={l}>
+          <h2>{t(l, 'notFound.title')}</h2>
+          <p>{t(l, 'notFound.text')}</p>
+          <a href={url(l)}>{t(l, 'notFound.back')}</a>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

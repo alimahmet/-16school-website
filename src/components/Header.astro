@@ -1,0 +1,106 @@
+---
+/**
+ * Шапка: логотип + полное название, переключатель языков, основное меню.
+ * На узких экранах меню открывается кнопкой (aria-expanded). Без JavaScript меню просто видно списком.
+ */
+import { Image } from 'astro:assets';
+import logo from '../assets/theonly.png';
+import Icon from './Icon.astro';
+import { languages, t, url, type Lang } from '../i18n';
+import { mainNav } from '../data/nav';
+import { school } from '../data/school';
+
+interface Props {
+  lang: Lang;
+  /** Адрес текущей страницы без языка: '', 'about', 'news/2026-...' */
+  path: string;
+  /** Адреса этой же страницы на других языках (если страницы на каком-то языке нет — ведём на главную) */
+  alternates: Partial<Record<Lang, string>>;
+}
+
+const { lang, path, alternates } = Astro.props;
+const section = path.split('/')[0];
+---
+
+<header class="site-header">
+  <div class="container site-header__top">
+    <a class="brand" href={url(lang)}>
+      <Image src={logo} alt={t(lang, 'logoAlt')} width={56} height={56} densities={[1, 2]} class="brand__logo" loading="eager" fetchpriority="high" />
+      <span class="brand__text">
+        <span class="brand__city">{school.city[lang]}</span>
+        <span class="brand__name brand__name--full">{school.name[lang]}</span>
+        <span class="brand__name brand__name--short">{school.shortName[lang]}</span>
+      </span>
+    </a>
+
+    <nav class="lang-nav" aria-label={t(lang, 'langSwitch')}>
+      <ul class="lang-switch">
+        {
+          languages.map((l) => (
+            <li>
+              <a
+                href={alternates[l] ?? url(l)}
+                lang={l}
+                hreflang={l}
+                aria-current={l === lang ? 'true' : undefined}
+                title={t(l, 'langName')}
+              >
+                <span aria-hidden="true">{t(l, 'langShort')}</span>
+                <span class="visually-hidden">{t(l, 'langName')}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">
+      <span class="icon-open"><Icon name="menu" /></span>
+      <span class="icon-close"><Icon name="close" /></span>
+      <span class="menu-button__label">{t(lang, 'menu')}</span>
+    </button>
+  </div>
+
+  <nav id="main-nav" class="main-nav" aria-label={t(lang, 'mainNav')}>
+    <div class="container">
+      <ul class="main-nav__list">
+        {
+          mainNav.map((item) => (
+            <li>
+              <a
+                href={url(lang, item.slug)}
+                aria-current={path === item.slug ? 'page' : undefined}
+                data-section={path !== item.slug && section === item.slug ? 'true' : undefined}
+              >
+                {t(lang, item.key)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script>
+  // Кнопка «Меню» на телефонах: открывает/закрывает список, закрывается по Esc и при клике вне меню.
+  const button = document.querySelector<HTMLButtonElement>('.menu-button');
+  const nav = document.getElementById('main-nav');
+  if (button && nav) {
+    const setOpen = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+    };
+    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        button.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      const target = e.target as Node;
+      if (!nav.contains(target) && !button.contains(target)) setOpen(false);
+    });
+  }
+</script>

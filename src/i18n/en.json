@@ -1,0 +1,109 @@
+{
+  "langName": "English",
+  "langShort": "ENG",
+  "skip": "Skip to content",
+  "menu": "Menu",
+  "menuClose": "Close",
+  "langSwitch": "Site language",
+  "mainNav": "Main menu",
+  "breadcrumbs": "You are here",
+  "home": "Home",
+  "todo": "To be confirmed",
+  "external": "external site",
+  "print": "Print",
+  "source": "Source",
+  "logoAlt": "School logo",
+  "toc": "On this page",
+  "updated": "Information checked",
+  "nav": {
+    "about": "About",
+    "education": "Education",
+    "admission": "Admission",
+    "parents": "Parents",
+    "students": "Students",
+    "news": "News",
+    "contacts": "Contacts",
+    "links": "Useful links",
+    "aboutSite": "About this site"
+  },
+  "homePage": {
+    "eyebrow": "Information website",
+    "title": "Home",
+    "description": "Information site of Zhapak Karazhigitov School-Lyceum No. 16 in Atyrau, Kazakhstan: education, admission, information for parents and students, contacts.",
+    "intro": "A state school-lyceum in Atyrau teaching Grades 1–11 in Kazakh and Russian. This site gathers practical information for parents, students and anyone who needs to contact the school.",
+    "quickTitle": "Frequently needed",
+    "quick": {
+      "parents": "School year, holidays, uniform, who to contact",
+      "students": "Clubs, olympiads, the UNT, useful resources",
+      "admission": "Grade 1 enrolment and transfers from other schools",
+      "contacts": "Address, phone, email, how to get here"
+    },
+    "factsTitle": "The school at a glance",
+    "facts": {
+      "grades": "grades: primary, lower secondary and upper secondary education",
+      "languages": "languages of instruction: Kazakh and Russian",
+      "students": "students, approximately",
+      "building": "year the school building was completed",
+      "named": "year the school was named after Zhapak Karazhigitov"
+    },
+    "newsTitle": "Latest news",
+    "newsAll": "All news",
+    "holidaysTitle": "School holidays",
+    "holidaysMore": "More about the school year",
+    "contactsTitle": "Contacts"
+  },
+  "year": {
+    "title": "School year {year}",
+    "period": "The school year runs from {start} to {end}.",
+    "holiday": "Holiday",
+    "dates": "Dates",
+    "duration": "Length",
+    "days": "{n} days",
+    "autumn": "Autumn holiday",
+    "winter": "Winter holiday",
+    "firstGrade": "Additional holiday for Grade 1",
+    "spring": "Spring holiday",
+    "quarters": "Teaching weeks per term (quarter): {q}.",
+    "sourceText": "Ministry of Education of Kazakhstan announcement, 31 July 2026"
+  },
+  "contacts": {
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "hours": "Office hours",
+    "maps": "Open on a map",
+    "open2gis": "Open in 2GIS",
+    "openGoogle": "Open in Google Maps",
+    "social": "Official social media",
+    "noSocial": "The school's official pages will be listed here once confirmed.",
+    "hoursTodo": "school office hours"
+  },
+  "news": {
+    "title": "News and events",
+    "description": "News and events of School-Lyceum No. 16 in Atyrau.",
+    "sample": "Sample",
+    "sampleNote": "This is a sample news item. It will be removed once real news is published.",
+    "back": "All news",
+    "empty": "No news yet.",
+    "published": "Published"
+  },
+  "links": {
+    "title": "Useful links",
+    "description": "Official government websites, the national testing centre and free learning resources.",
+    "lead": "Official websites and checked free resources only. All links lead to external sites; we are not responsible for their content."
+  },
+  "footer": {
+    "sections": "Sections",
+    "info": "Information",
+    "contacts": "Contacts",
+    "status": "This is an information website of School-Lyceum No. 16. It is not the official web resource of the educational organisation. Official information:",
+    "statusTodo": "confirm that this wording is approved by the school administration",
+    "rights": "Texts and logo belong to the school."
+  },
+  "enBrief": "Brief English version: for full details, see the Kazakh or Russian version.",
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist or has moved.",
+    "back": "Back to the home page"
+  }
+}

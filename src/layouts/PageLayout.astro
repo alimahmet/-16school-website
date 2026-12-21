@@ -1,0 +1,70 @@
+---
+/**
+ * Внутренняя страница: «хлебные крошки», заголовок h1, вводный абзац, текст и оглавление.
+ */
+import BaseLayout from './BaseLayout.astro';
+import { t, url, type Lang } from '../i18n';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string;
+  lead?: string;
+  /** Заголовки h2 для оглавления «На этой странице» (показывается, если их 3 и больше) */
+  headings?: Heading[];
+  /** Промежуточная ступень в «хлебных крошках», например «Новости» для страницы новости */
+  parent?: { label: string; href: string };
+  alternates?: Partial<Record<Lang, string>>;
+  ogType?: 'website' | 'article';
+  schema?: boolean;
+}
+
+const { lang, title, description, path, lead, headings = [], parent, alternates, ogType, schema } = Astro.props;
+const toc = headings.filter((h) => h.depth === 2);
+const showToc = toc.length >= 3;
+---
+
+<BaseLayout lang={lang} title={title} description={description} path={path} alternates={alternates} ogType={ogType} schema={schema}>
+  <div class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label={t(lang, 'breadcrumbs')}>
+        <ol>
+          <li><a href={url(lang)}>{t(lang, 'home')}</a></li>
+          {parent && <li><a href={parent.href}>{parent.label}</a></li>}
+          <li><span aria-current="page">{title}</span></li>
+        </ol>
+      </nav>
+      <h1>{title}</h1>
+      {lead && <p class="page-head__lead">{lead}</p>}
+      {lang === 'en' && <p class="source-note" style="margin-top: 0.75rem">{t(lang, 'enBrief')}</p>}
+      <slot name="head" />
+    </div>
+  </div>
+
+  <div class:list={['container', 'page-body', { 'page-body--toc': showToc }]}>
+    {
+      showToc && (
+        <nav class="toc" aria-labelledby="toc-title">
+          <p class="toc__title" id="toc-title">{t(lang, 'toc')}</p>
+          <ul>
+            {toc.map((h) => (
+              <li>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+    <div>
+      <slot />
+    </div>
+  </div>
+</BaseLayout>

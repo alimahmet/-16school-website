@@ -1,0 +1,41 @@
+---
+/**
+ * Список новостей (на главной — последние 3, на странице «Новости» — все).
+ */
+import { getCollection } from 'astro:content';
+import { t, url, formatDate, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  limit?: number;
+  /** Уровень заголовка новости: h3 на главной (под h2 «Новости»), h2 на странице новостей */
+  headingLevel?: 2 | 3;
+}
+const { lang, limit, headingLevel = 2 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+
+const all = await getCollection('news', (e) => e.id.startsWith(`${lang}/`) && !e.data.draft);
+const items = all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, limit ?? all.length);
+const slugOf = (id: string) => id.split('/').slice(1).join('/');
+---
+
+{
+  items.length === 0 ? (
+    <p>{t(lang, 'news.empty')}</p>
+  ) : (
+    <ul class="news-list">
+      {items.map((item) => (
+        <li class="news-item">
+          <p class="news-item__meta">
+            <time datetime={item.data.date.toISOString().slice(0, 10)}>{formatDate(item.data.date, lang)}</time>
+            {item.data.sample && <span class="badge">{t(lang, 'news.sample')}</span>}
+          </p>
+          <Heading class="news-item__title">
+            <a href={url(lang, `news/${slugOf(item.id)}`)}>{item.data.title}</a>
+          </Heading>
+          <p>{item.data.summary}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}

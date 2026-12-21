@@ -1,0 +1,16 @@
+---
+/**
+ * Пометка «Уточняется» для данных, которые ещё не подтверждены.
+ * Использование: <Todo lang={lang} note="часы работы приёмной" />
+ * В Markdown вместо компонента пишут: [УТОЧНИТЬ: часы работы приёмной]
+ */
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  note?: string;
+}
+const { lang, note } = Astro.props;
+---
+
+<span class="todo"><span class="todo__label">{t(lang, 'todo')}</span>{note && <span class="todo__note">{note}</span>}</span>
